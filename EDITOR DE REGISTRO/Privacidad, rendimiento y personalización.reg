@@ -1,0 +1,168 @@
+Windows Registry Editor Version 5.00
+
+; Pestaña de Cuentas (Deshabilitar Sincronización)
+; Esto deshabilita la sincronización de configuraciones entre dispositivos.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync]
+"SyncPolicy"=dword:00000005 ; 5 indica que la sincronización está desactivada.
+
+; Deshabilita la sincronización de configuraciones de personalización (fondos, colores, etc.).
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Personalization]
+"Enabled"=dword:00000000
+
+; Deshabilita la sincronización de configuraciones del navegador (favoritos, historial, etc.).
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\BrowserSettings]
+"Enabled"=dword:00000000
+
+; Deshabilita la sincronización de credenciales (contraseñas guardadas, claves de seguridad, etc.).
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Credentials]
+"Enabled"=dword:00000000
+
+; Deshabilita la sincronización de configuraciones de accesibilidad.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Accessibility]
+"Enabled"=dword:00000000
+
+; Deshabilita la sincronización de configuraciones generales de Windows.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\SettingSync\Groups\Windows]
+"Enabled"=dword:00000000
+
+; Pestaña de Personalización (Deshabilitar Transparencia)
+; Esto desactiva los efectos de transparencia en ventanas y barras del sistema.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Themes\Personalize]
+"EnableTransparency"=dword:00000000
+
+; Pestaña de Juegos y Configuración de Gráficos en la Pestaña de Sistema
+; Deshabilitar Barra de Juegos y DVR de Juegos
+; Esto desactiva la funcionalidad de grabación en segundo plano y la barra de juegos.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\PolicyManager\default\ApplicationManagement\AllowGameDVR]
+"value"=dword:00000000
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\GameDVR] 
+"AllowGameDVR"=dword:00000000
+
+; Desactiva completamente el DVR de Juegos en la configuración de usuario.
+[HKEY_CURRENT_USER\System\GameConfigStore]
+"GameDVR_Enabled"=dword:00000000
+
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\GameDVR] 
+"AppCaptureEnabled"=dword:00000000
+
+; Habilitar Modo de Juego
+; Esto activa el Modo de Juego, optimizando recursos para videojuegos.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\GameBar]
+"AllowAutoGameMode"=dword:00000001 ; Permite el uso automático del Modo de Juego.
+"AutoGameModeEnabled"=dword:00000001 ; Activa el Modo de Juego de forma automática.
+
+; Habilitar Programación de GPU Acelerada por Hardware
+; Esto mejora el rendimiento al delegar tareas gráficas directamente al hardware (requisitos específicos: Windows 10 2004+, NVIDIA Serie 10+, AMD Serie 5000+).
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers]
+"HwSchMode"=dword:00000002 ; 2 habilita la programación acelerada.
+
+; Deshabilitar Tasa de Refresco Variable
+; Esto desactiva el uso de tasas de refresco variables en DirectX para evitar conflictos.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\DirectX\UserGpuPreferences]
+"DirectXUserGlobalSettings"="VRROptimizeEnable=0;"
+
+; Pestaña de Facilidad de Acceso (Deshabilitar Características de Facilidad de Acceso)
+; Esto desactiva el uso de teclas especiales, como las de acceso rápido (StickyKeys, MouseKeys, etc.).
+[HKEY_CURRENT_USER\Control Panel\Accessibility\MouseKeys]
+"Flags"="0" ; Desactiva las teclas del ratón.
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\StickyKeys]
+"Flags"="0" ; Desactiva StickyKeys (teclas rápidas).
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\Keyboard Response]
+"Flags"="0" ; Desactiva las respuestas automáticas del teclado.
+
+[HKEY_CURRENT_USER\Control Panel\Accessibility\ToggleKeys]
+"Flags"="0" ; Desactiva ToggleKeys (avisos sonoros al activar Bloq Mayús o Num).
+
+; Pestaña de Privacidad
+
+; Pestaña General
+; Deshabilita la publicidad personalizada en Windows basada en un identificador único.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\AdvertisingInfo]
+"Enabled"=dword:00000000
+
+; Evita que las aplicaciones envíen preferencias de idioma en solicitudes web.
+[HKEY_CURRENT_USER\Control Panel\International\User Profile]
+"HttpAcceptLanguageOptOut"=dword:00000001
+
+; Desactiva el seguimiento de programas abiertos recientemente en el menú Inicio.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced]
+"Start_TrackProgs"=dword:00000000
+
+; Deshabilita la entrega de contenido sugerido o recomendado en Windows.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\ContentDeliveryManager]
+"SubscribedContent-338393Enabled"=dword:00000000
+"SubscribedContent-353694Enabled"=dword:00000000
+"SubscribedContent-353696Enabled"=dword:00000000
+
+; Pestaña de Voz
+; Desactiva la recopilación de datos para servicios de voz en línea.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Speech_OneCore\Settings\OnlineSpeechPrivacy]
+"HasAccepted"=dword:00000000
+
+; Pestaña de Personalización de Escritura e Introducción
+; Marca como no aceptada la política de privacidad para la personalización de escritura.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Personalization\Settings]
+"AcceptedPrivacyPolicy"=dword:00000000
+
+; Desactiva la recopilación implícita de datos para entrada de texto manuscrito.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\InputPersonalization]
+"RestrictImplicitInkCollection"=dword:00000001
+"RestrictImplicitTextCollection"=dword:00000001
+
+; Evita la recopilación de contactos para mejorar la personalización de datos de entrada.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\InputPersonalization\TrainedDataStore]
+"HarvestContacts"=dword:00000000
+
+; Pestaña de Diagnóstico y Comentarios
+; Configura el nivel mostrado de notificaciones relacionadas con diagnósticos.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack]
+"ShowedToastAtLevel"=dword:00000001
+
+; Deshabilita las experiencias personalizadas basadas en datos de diagnóstico.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Privacy]
+"TailoredExperiencesWithDiagnosticDataEnabled"=dword:00000000
+
+; Impide que Windows registre eventos de diagnóstico.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Diagnostics\DiagTrack\EventTranscriptKey]
+"EnableEventTranscript"=dword:00000000
+
+; Reduce la frecuencia de recopilación de datos de uso por parte del sistema operativo.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Siuf\Rules]
+"NumberOfSIUFInPeriod"=dword:00000000
+"PeriodInNanoSeconds"=-
+
+; Pestaña de Historial de Actividad
+; Evita que las actividades de usuario sean publicadas o subidas al sistema de historial de actividad.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\System]
+"PublishUserActivities"=dword:00000000
+"UploadUserActivities"=dword:00000000
+
+; Pestaña de Permisos de Aplicaciones
+; Deshabilitar Notificaciones - Ubicación - Diagnóstico de Aplicaciones - Acceso a Información de Cuentas
+; Restringe el acceso a notificaciones por parte de las aplicaciones.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userNotificationListener]
+"Value"="Deny"
+
+; Bloquea el acceso de aplicaciones a la ubicación del dispositivo.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location]
+"Value"="Deny"
+
+; Desactiva el diagnóstico de aplicaciones por parte de Windows.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\appDiagnostics]
+"Value"="Deny"
+
+; Bloquea el acceso de aplicaciones a la información de cuentas del usuario.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\userAccountInformation]
+"Value"="Deny"
+
+; Deshabilitar Ejecución de Aplicaciones en Segundo Plano
+; Desactiva la ejecución de aplicaciones en segundo plano.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications]
+"GlobalUserDisabled"=dword:00000001
+
+; Impide que las aplicaciones de búsqueda ejecuten procesos en segundo plano.
+[HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Search]
+"BackgroundAppGlobalToggle"=dword:00000000

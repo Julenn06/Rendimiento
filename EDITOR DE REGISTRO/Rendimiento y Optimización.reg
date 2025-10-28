@@ -1,0 +1,70 @@
+Windows Registry Editor Version 5.00
+
+; Deshabilitar el Estrangulamiento de Energía (Power Throttling)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling]
+"PowerThrottlingOff"=dword:00000001
+; Esta configuración desactiva el "Power Throttling", que limita el rendimiento de aplicaciones en segundo plano para ahorrar energía.
+; Ideal para mejorar el rendimiento en dispositivos de alto consumo energético.
+
+; Ajustes de MMCSS (Servicio de Planificación de Clases Multimedia)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile]
+"NetworkThrottlingIndex"=dword:0000000a
+; Ajusta el índice de estrangulamiento de red para mejorar el rendimiento multimedia.
+"SystemResponsiveness"=dword:00000000
+; Reduce el tiempo de respuesta del sistema, priorizando tareas en tiempo real.
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games]
+"Affinity"=dword:00000000
+; Configura el uso de todos los núcleos de CPU para juegos.
+"Background Only"="False"
+; Indica que estas tareas no se ejecutan solo en segundo plano.
+"Clock Rate"=dword:00002710
+; Establece la frecuencia del reloj para mejorar el rendimiento de juegos.
+"GPU Priority"=dword:00000008
+; Aumenta la prioridad de la GPU para juegos.
+"Priority"=dword:00000006
+; Define una prioridad alta para las tareas relacionadas con juegos.
+"Scheduling Category"="High"
+; Asigna la categoría de programación como alta.
+"SFIO Priority"="High"
+; Configura la prioridad de entrada/salida como alta.
+
+; Deshabilitar Optimizaciones de Pantalla Completa Globalmente
+[HKEY_CURRENT_USER\System\GameConfigStore]
+"GameDVR_Enabled"=dword:00000000
+; Desactiva el DVR de juegos, que graba en segundo plano.
+"GameDVR_FSEBehaviorMode"=dword:00000002
+; Cambia el comportamiento de pantalla completa optimizada.
+"GameDVR_HonorUserFSEBehaviorMode"=dword:00000000
+; Ignora las configuraciones de pantalla completa del usuario.
+"GameDVR_DXGIHonorFSEWindowsCompatible"=dword:00000001
+; Permite la compatibilidad con pantallas de DirectX.
+"GameDVR_EFSEFeatureFlags"=dword:00000000
+; Desactiva funciones relacionadas con optimizaciones de pantalla completa.
+
+; Reducir tiempos de cierre de procesos y retraso de menús
+[HKEY_CURRENT_USER\Control Panel\Desktop]
+"AutoEndTasks"="1"
+; Cierra automáticamente las aplicaciones que no responden al apagar o reiniciar.
+"HungAppTimeout"="1000"
+; Reduce el tiempo para marcar aplicaciones como bloqueadas (en milisegundos).
+"WaitToKillAppTimeout"="2000"
+; Reduce el tiempo de espera para cerrar aplicaciones bloqueadas.
+"LowLevelHooksTimeout"="1000"
+; Ajusta el tiempo de espera para ganchos de bajo nivel.
+"MenuShowDelay"="0"
+; Elimina el retraso al mostrar menús contextuales.
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control]
+"WaitToKillServiceTimeout"="2000"
+; Reduce el tiempo de espera para que los servicios se cierren al apagar.
+
+; Deshabilitar Mantenimiento Automático
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance]
+"MaintenanceDisabled"=dword:00000001
+; Impide que Windows ejecute tareas de mantenimiento automático en segundo plano.
+
+; Deshabilitar Hibernación
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Power]
+"HibernateEnabled"=dword:00000000
+; Desactiva la función de hibernación, liberando espacio en disco utilizado por el archivo de hibernación.

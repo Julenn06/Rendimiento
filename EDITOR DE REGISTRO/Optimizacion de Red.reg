@@ -1,0 +1,25 @@
+Windows Registry Editor Version 5.00
+
+; Esta clave contiene parámetros de red globales para el sistema.
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters]
+
+; Reduce los retrasos en las respuestas TCP al disminuir el intervalo de confirmación (ACK).
+; Valor predeterminado: 2 (depende del sistema). Optimizado: 1.
+"TcpAckFrequency"=dword:00000001
+
+; Desactiva el algoritmo de Nagle para evitar la acumulación de pequeños paquetes y mejorar la latencia.
+; Valor predeterminado: 0. Optimizado: 1.
+"TcpNoDelay"=dword:00000001
+
+; Especifica cuántas veces se reenvía un paquete TCP antes de cancelar la conexión.
+; Valor predeterminado: 5. Optimizado: 5 (para conexiones estables y de baja latencia).
+"TCPMaxDataRetransmissions"=dword:00000005
+
+; Aumenta el número máximo de puertos efímeros disponibles para conexiones de red salientes.
+; Valor predeterminado: 5000 (aproximadamente). Optimizado: 65534 (0xFFFE).
+"MaxUserPort"=dword:0000fffe
+
+; Establece el valor predeterminado del TTL (Time to Live), que indica el número máximo de saltos
+; que un paquete puede tomar antes de ser descartado. Un valor moderado ayuda a optimizar el rendimiento.
+; Valor predeterminado: 64. Optimizado: 64 (hexadecimal: 0x40).
+"DefaultTTL"=dword:00000040

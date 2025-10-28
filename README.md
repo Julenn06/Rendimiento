@@ -122,43 +122,35 @@ Este repositorio representa una compilación exhaustiva de herramientas especial
 
 ### 🔄 Optimización del Sistema
 - **Gestión de Recursos**
-  ```powershell
   # Optimización de memoria
   - Configuración dinámica de paginación
   - Control de procesos en segundo plano
   - Gestión de servicios del sistema
   - Optimización de caché
-  ```
 
 ### 🌐 Networking Avanzado
 - **Configuración TCP/IP**
-  ```batch
   # Mejoras de red
   - Optimización de buffer TCP
   - Reducción de latencia
   - DNS caching avanzado
   - QoS optimizado
-  ```
 
 ### 🛡️ Seguridad y Privacidad
 - **Control de Sistema**
-  ```reg
   # Configuraciones de privacidad
   - Gestión de telemetría
   - Control de servicios
   - Protección de datos
   - Optimización de seguridad
-  ```
 
 ### 🔧 Mantenimiento Automático
 - **Herramientas de Diagnóstico**
-  ```batch
   # Mantenimiento de sistema
   - Análisis de disco
   - Reparación de sistema
   - Limpieza automática
   - Optimización programada
-  ```
 
 ## 🛠️ Herramientas Principales
 
@@ -200,7 +192,7 @@ Este repositorio representa una compilación exhaustiva de herramientas especial
   - Protección
   - Control
 
-## � Proyectos Destacados
+## 🚀 Proyectos Destacados
 
 ### ⚡ Sistema de Optimización Total
 - **Características**:
